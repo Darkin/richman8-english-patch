@@ -91,6 +91,12 @@ This took more work than the translating.
 3. Play and take screenshots. The bank, card shop, courtroom, stock market and round-end screens showed most of our problems.
 4. Run the uninstaller once to check that the original files come back.
 
+## Making a Windows installer
+
+GitHub can build one from your copy of this project. Turn on Actions in your repository, change the names in
+`installer.py` and `.github/workflows/build.yml`, then add a tag such as `v1.0`. The finished program appears on
+your Releases page. It holds your text and code, and no game files.
+
 ## Before you share it
 
 - Change the README, the project name and the credits to your own.

@@ -13,7 +13,18 @@ The voices, the movie clips and some decorative art are still Chinese.
 
 ## Install
 
-### With the installer (recommended)
+### With the Windows installer (easiest)
+
+1. Download `Richman8-English.exe` from the [Releases page](../../releases/latest).
+2. Close the game and run it. It looks for the game by itself. If it can't find it, press **Browse...**
+   and choose the Richman 8 folder.
+3. Press **Install English**. The **Back to Chinese** button undoes it.
+
+Windows may warn that it doesn't know this program, because it isn't signed. Signing costs money every year.
+If you'd rather not run it, use one of the other two ways below. GitHub builds the program from the code
+on this page, using [this recipe](.github/workflows/build.yml).
+
+### With Python
 
 1. Install [Python](https://www.python.org/downloads/) and tick "Add python.exe to PATH".
 2. Download this project (green **Code** button, then **Download ZIP**) and unzip it.
@@ -24,7 +35,7 @@ The first run downloads Pillow, a common picture library for Python.
 
 To go back to Chinese, double-click `uninstall.bat`.
 
-### Without Python: copy the files by hand
+### Copy the files by hand
 
 If you already have the translated files (a `config` folder and a `texture` folder), you can copy them in yourself.
 They are not included in this project, because they are changed copies of the game's own files.
@@ -38,7 +49,7 @@ The installer makes them, so you can run it on one PC and copy the result to ano
 3. Copy the translated `config` and `texture` folders into the game folder, and choose to replace the files.
    The big `tex0000.dat` stays as it is.
 
-To go back to Chinese, put the old versions back. `uninstall.bat` only works if you used the installer.
+To go back to Chinese, put the old versions back. The installer can only undo its own changes.
 
 ### If something goes wrong
 
@@ -84,4 +95,6 @@ and gives no rights in the game or its story and text. The font is Baloo 2, unde
 ## Credits
 
 - Notes on the game's file formats: [rm8-port](https://github.com/Sunbrella114514/rm8-port). No code from it is used here.
+- The Windows installer also contains [Python](https://www.python.org/) and [Pillow](https://python-pillow.github.io/),
+  packed with [PyInstaller](https://pyinstaller.org/).
 - The translation and the code were written with the help of AI (Claude) and tested by a player.

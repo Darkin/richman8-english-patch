@@ -143,7 +143,7 @@ def install(game):
         raise Problem('Internal error: file lists differ. The game was not changed.')
     for name, data in new.items():
         write_file(path_in(game, name), data)
-    print(f'Done. {len(new)} files are now in English. Run the uninstaller to go back to Chinese.')
+    print(f'Done. {len(new)} files are now in English. You can go back to Chinese at any time.')
 
 
 def uninstall(game):
