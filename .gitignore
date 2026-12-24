@@ -10,3 +10,6 @@ __pycache__/
 *.zip
 *.iso
 english-patch-backup/
+build/
+dist/
+*.spec

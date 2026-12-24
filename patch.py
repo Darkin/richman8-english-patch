@@ -2,12 +2,12 @@
 """English patch for Richman 8. Usage: patch.py install|uninstall [game folder]"""
 import hashlib
 import os
+import re
 import shutil
 import sys
 
 BACKUP = 'english-patch-backup'
-USUAL = [r'C:\Program Files (x86)\Steam\steamapps\common', r'C:\Program Files\Steam\steamapps\common',
-         r'D:\SteamLibrary\steamapps\common', r'E:\SteamLibrary\steamapps\common']
+USUAL = [r'C:\Program Files (x86)\Steam', r'C:\Program Files\Steam', r'D:\SteamLibrary', r'E:\SteamLibrary']
 
 
 class Problem(Exception):
@@ -18,6 +18,39 @@ def is_game(d):
     return all(os.path.isfile(os.path.join(d, *p)) for p in (('config', 'string.bin'), ('texture', 'tex0000.dat')))
 
 
+def steam_libraries():
+    """Folders where Steam keeps games: from Steam's own settings, then the usual places."""
+    found = []
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam') as k:
+            found.append(winreg.QueryValueEx(k, 'SteamPath')[0])
+    except (ImportError, OSError):
+        pass
+    found += USUAL
+    for steam in list(found):
+        try:
+            with open(os.path.join(steam, 'steamapps', 'libraryfolders.vdf'), encoding='utf-8') as f:
+                found += [p.replace('\\\\', '\\') for p in re.findall(r'"path"\s+"([^"]+)"', f.read())]
+        except (OSError, UnicodeDecodeError):
+            pass
+    return list(dict.fromkeys(os.path.normpath(p) for p in found))
+
+
+def search_game(*first):
+    """The game folder, or None. Looks in the given folders before the Steam ones."""
+    for d in first:
+        if is_game(d):
+            return d
+    for library in steam_libraries():
+        root = os.path.join(library, 'steamapps', 'common')
+        if os.path.isdir(root):
+            for name in sorted(os.listdir(root)):
+                if is_game(os.path.join(root, name)):
+                    return os.path.join(root, name)
+    return None
+
+
 def find_game(given):
     if given:
         if is_game(given):
@@ -25,14 +58,9 @@ def find_game(given):
         raise Problem(f'This does not look like the Richman 8 folder:\n  {given}\n'
                       'It should contain Richman8.exe and the folders "config" and "texture".')
     here = os.path.dirname(os.path.abspath(__file__))
-    for d in (os.getcwd(), here, os.path.dirname(here)):
-        if is_game(d):
-            return d
-    for root in USUAL:
-        if os.path.isdir(root):
-            for name in sorted(os.listdir(root)):
-                if is_game(os.path.join(root, name)):
-                    return os.path.join(root, name)
+    found = search_game(os.getcwd(), here, os.path.dirname(here))
+    if found:
+        return found
     answer = input('Drag the Richman 8 folder onto this window and press Enter:\n> ').strip().strip('"')
     return find_game(answer or '(nothing entered)')
 
@@ -136,21 +164,30 @@ def uninstall(game):
     print('Done. The game is back to the original Chinese.')
 
 
+def run(action, folder):
+    """Runs install or uninstall and returns the error message, or None if it worked."""
+    try:
+        game = find_game(folder)
+        print('Game folder:', game)
+        action(game)
+    except Problem as e:
+        error = str(e)
+    except PermissionError as e:
+        error = f'Windows would not allow a change to {e.filename}.\nClose the game and try again.'
+    except Exception as e:
+        error = f'Something unexpected went wrong: {type(e).__name__}: {e}'
+    else:
+        return None
+    print('\n' + error)
+    return error
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] not in ('install', 'uninstall'):
         print(__doc__)
         return 2
-    try:
-        game = find_game(sys.argv[2] if len(sys.argv) > 2 else None)
-        print('Game folder:', game)
-        (install if sys.argv[1] == 'install' else uninstall)(game)
-    except Problem as e:
-        print('\n' + str(e))
-        return 1
-    except PermissionError as e:
-        print(f'\nWindows would not allow a change to {e.filename}.\nClose the game and try again.')
-        return 1
-    return 0
+    action = install if sys.argv[1] == 'install' else uninstall
+    return 1 if run(action, sys.argv[2] if len(sys.argv) > 2 else None) else 0
 
 
 if __name__ == '__main__':
