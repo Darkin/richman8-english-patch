@@ -89,9 +89,13 @@ def messages(b):
 REFLOW = ('5412', '5413', '314', '336')
 
 
-def headers(b):
+# the stock screens only have room for 10 characters
+STOCK_NAMES = {'电力公司': 'Power Co', '点券中心': 'Coupon Ctr'}
+
+
+def headers(b, special=()):
     """Tables where the section name is the name shown in the game."""
-    known = names()
+    known = dict(names(), **dict(special))
     return write_text([re.sub(r'^\[(.+)\](?=\s*$)', lambda m: '[' + known.get(m[1], m[1]) + ']', l)
                        for l in read_text(b)])
 
@@ -158,6 +162,9 @@ def landmarks(b):
     return write_text(lines)
 
 
+CUR_NAME = b'[curStockName]\nType=label\nID=0\nLeft=107\nTop=3\nWidth=90'
+
+
 def ui_edit(b, old, new, count):
     t = unscramble(b, UI_KEY)
     if t.count(old) != count:
@@ -168,8 +175,9 @@ def ui_edit(b, old, new, count):
 def all_files(read):
     """read(path) gives an original file; returns {path: translated bytes}"""
     out = {'config/string.bin': messages(read('config/string.bin'))}
-    for f in ('card', 'street', 'stage', 'stock', 'npcinfo', 'roleinfo', 'building', 'terra', 'event', 'movie'):
+    for f in ('card', 'street', 'stage', 'npcinfo', 'roleinfo', 'building', 'terra', 'event', 'movie'):
         out[f'config/{f}.bin'] = headers(read(f'config/{f}.bin'))
+    out['config/stock.bin'] = headers(read('config/stock.bin'), STOCK_NAMES)
     out['config/questions_normal.bin'] = quiz(read('config/questions_normal.bin'))
     out['config/introduce.bin'] = landmarks(read('config/introduce.bin'))
     out['config/speech/drama.bin'] = scenes(read('config/speech/drama.bin'))
@@ -179,4 +187,6 @@ def all_files(read):
     out['config/UI/gmaindlg.ui'] = ui_edit(read('config/UI/gmaindlg.ui'), b'Pic=657\n', b'Pic=659\n', 3)
     # both speech bubbles get the same width
     out['config/UI/speech.ui'] = ui_edit(read('config/UI/speech.ui'), b'Width=196\n', b'Width=190\n', 1)
+    # room for a 10 character stock name
+    out['config/UI/SingleStock.ui'] = ui_edit(read('config/UI/SingleStock.ui'), CUR_NAME + b'\n', CUR_NAME[:-2] + b'105\n', 1)
     return out

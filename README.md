@@ -28,7 +28,7 @@ If the installer says a file is not the original, use Steam's
 ## How it works
 
 The installer reads your own game files, writes the English text into them and redraws
-the lettering on about 60 buttons and labels. It first saves the 33 files it changes in
+the lettering on about 60 buttons and labels. It first saves the 34 files it changes in
 `english-patch-backup` inside the game folder. The game program is never touched.
 
 On Linux or Mac: `pip install -r requirements.txt`, then `python3 patch.py install "/path/to/game"`.
