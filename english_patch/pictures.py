@@ -32,6 +32,7 @@ NAMES = {
     299: 'prt\\ui\\inside\\j203_3_2.tga',
     300: 'prt\\ui\\inside\\j203_3_3.tga',
     311: 'prt\\ui\\inside\\j206_5.tga',
+    312: 'prt\\ui\\inside\\j207_1.tga',
     313: 'prt\\ui\\inside\\j207_2.tga',
     314: 'prt\\ui\\inside\\j207_3.tga',
     315: 'prt\\ui\\inside\\j207_4 f.tga',
@@ -231,6 +232,16 @@ def draw_menus():
     for y,t in((107,'Chairman'),(135,'Holder'),(165,'Holder'),(194,'Holder')): but(247,65,y,82,20,t,16,'f')
 
 
+def wide_buttons():
+    """Courtroom: the empty charge buttons (normal and pointed at) grow from 45 to 61 pixels."""
+    im, og = load(312)
+    for x in (106, 362):
+        old = og.crop((x, 9, x + 46, 55))
+        im.paste(old.crop((0, 0, 10, 46)), (x - 8, 9))
+        im.paste(old.crop((10, 0, 36, 46)).resize((42, 46), Image.BILINEAR), (x + 2, 9))
+        im.paste(old.crop((36, 0, 46, 46)), (x + 44, 9))
+
+
 def draw_story_button(d):
     im = tga_open(d)
     orig = im.copy()
@@ -300,6 +311,7 @@ def draw_all(read):
     SOURCE.clear()
     SOURCE.update((k, read(n)) for k, n in NAMES.items())
     draw_menus()
+    wide_buttons()
     out = {STORY_BUTTON: draw_story_button(read(STORY_BUTTON))}
     for k in list(IM):
         out[NAMES[k]] = tga_save(SOURCE[k], IM[k][0])

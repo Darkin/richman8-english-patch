@@ -302,11 +302,11 @@
 4027=%s paid bail and avoids jail.
 4028=You win! %s is fined $%d
 4029=You lose! %s is fined $%d
-4030=Contempt of PC
-4031=Rent extortion
-4032=Card abuse
+4030=Contempt\of PC
+4031=Rent\gouging
+4032=Card\abuse
 4033=Contempt of PC: 5 days in jail
-4034=Rent extortion: $5000 fine
+4034=Rent gouging: $5000 fine
 4035=Card abuse: 3 days in jail
 4101=Welcome, Chairman. We await your guidance.
 4102=Choose an item to develop.

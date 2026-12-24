@@ -14,7 +14,7 @@ WIDTHS = [
     (4101, 4106, 22), (4201, 4226, 22), (4301, 4310, 19), (4401, 4424, 44), (4501, 4504, 46),
     (4601, 4604, 36), (4701, 4740, 16), (4801, 4811, 35), (4901, 4902, 41), (5001, 5006, 28),
     (5101, 5106, 28), (5201, 5207, 22), (5301, 5323, 27), (5412, 5413, 22), (5601, 5630, 22),
-    (5901, 5905, 24), (6312, 6318, 26), (6501, 6549, 27), (6601, 6611, 39), (6901, 6916, 28),
+    (5901, 5905, 24), (6312, 6318, 26), (6501, 6549, 22), (6601, 6611, 39), (6901, 6916, 28),
     (6951, 6956, 44), (6972, 6977, 44), (7150, 7150, 27), (7351, 7352, 26),
 ]
 
@@ -92,6 +92,15 @@ REFLOW = ('5412', '5413', '314', '336')
 # the stock screens only have room for 10 characters
 STOCK_NAMES = {'电力公司': 'Power Co', '点券中心': 'Coupon Ctr'}
 
+# names under the cards in the shop and when stealing a card: there is room for 10 characters
+CARD_NAMES = {'定时炸弹': 'Time Bomb', '遥控色子': 'Dice', '机器娃娃': 'Robot', '竹蜻蜓': 'Copter', '换位卡': 'Trade'}
+
+
+def card_names():
+    """The word "Card" is only kept where it fits."""
+    short = {k: v[:-5] if v.endswith(' Card') and len(v) > 9 else v for k, v in names().items()}
+    return dict(short, **CARD_NAMES)
+
 
 def headers(b, special=()):
     """Tables where the section name is the name shown in the game."""
@@ -162,6 +171,12 @@ def landmarks(b):
     return write_text(lines)
 
 
+COURT = [
+    (b'[Com]\nType=button\nID=1\nLeft=0\n', b'[Com]\nType=button\nID=1\nLeft=-5\n', 1),
+    (b'[Land]\nType=button\nID=5\nLeft=123\n', b'[Land]\nType=button\nID=5\nLeft=129\n', 1),
+    (b'Left=23\nTop=11\nWidth=41\n', b'Left=14\nTop=11\nWidth=59\n', 3),
+    (b'CapFontSize=16\nEnabled=false\nIgnore=true\n', b'CapFontSize=14\nEnabled=false\nIgnore=true\n', 3),
+]
 CUR_NAME = b'[curStockName]\nType=label\nID=0\nLeft=107\nTop=3\nWidth=90'
 
 
@@ -175,8 +190,9 @@ def ui_edit(b, old, new, count):
 def all_files(read):
     """read(path) gives an original file; returns {path: translated bytes}"""
     out = {'config/string.bin': messages(read('config/string.bin'))}
-    for f in ('card', 'street', 'stage', 'npcinfo', 'roleinfo', 'building', 'terra', 'event', 'movie'):
+    for f in ('street', 'stage', 'npcinfo', 'roleinfo', 'building', 'terra', 'event', 'movie'):
         out[f'config/{f}.bin'] = headers(read(f'config/{f}.bin'))
+    out['config/card.bin'] = headers(read('config/card.bin'), card_names())
     out['config/stock.bin'] = headers(read('config/stock.bin'), STOCK_NAMES)
     out['config/questions_normal.bin'] = quiz(read('config/questions_normal.bin'))
     out['config/introduce.bin'] = landmarks(read('config/introduce.bin'))
@@ -189,4 +205,12 @@ def all_files(read):
     out['config/UI/speech.ui'] = ui_edit(read('config/UI/speech.ui'), b'Width=196\n', b'Width=190\n', 1)
     # room for a 10 character stock name
     out['config/UI/SingleStock.ui'] = ui_edit(read('config/UI/SingleStock.ui'), CUR_NAME + b'\n', CUR_NAME[:-2] + b'105\n', 1)
+    # smaller card names when stealing a card
+    out['config/UI/rob.ui'] = ui_edit(ui_edit(
+        read('config/UI/rob.ui'), b'Width=66\n', b'Width=70\n', 8), b'CapFontSize=16\n', b'CapFontSize=14\n', 8)
+    # courtroom: the charge buttons are drawn wider (pictures.wide_buttons), so spread them out and use smaller letters
+    court = read('config/UI/court.ui')
+    for old, new, count in COURT:
+        court = ui_edit(court, old, new, count)
+    out['config/UI/court.ui'] = court
     return out
