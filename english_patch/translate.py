@@ -1,0 +1,182 @@
+"""Puts the English text into the game's text files."""
+import re
+
+from .files import UI_KEY, data_lines, read_text, scramble, unscramble, write_text
+
+HAN = re.compile('[\u4e00-\u9fff]')
+CHATTER = re.compile('语音信息|语言信息|金泡菜信息')
+
+# first id, last id, characters per row: how wide the text box is where these messages appear
+WIDTHS = [
+    (31, 34, 26), (41, 41, 27), (51, 51, 27), (53, 54, 27), (81, 171, 27),
+    (206, 212, 27), (251, 283, 27), (301, 359, 41), (407, 434, 27), (501, 574, 27),
+    (1, 9, 26), (3828, 3835, 28), (3901, 3904, 32), (3905, 3930, 27), (4001, 4035, 14),
+    (4101, 4106, 22), (4201, 4226, 22), (4301, 4310, 19), (4401, 4424, 44), (4501, 4504, 46),
+    (4601, 4604, 36), (4701, 4740, 16), (4801, 4811, 35), (4901, 4902, 41), (5001, 5006, 28),
+    (5101, 5106, 28), (5201, 5207, 22), (5301, 5323, 27), (5412, 5413, 22), (5601, 5630, 22),
+    (5901, 5905, 24), (6312, 6318, 26), (6501, 6549, 27), (6601, 6611, 39), (6901, 6916, 28),
+    (6951, 6956, 44), (6972, 6977, 44), (7150, 7150, 27), (7351, 7352, 26),
+]
+
+
+def shown_length(s):
+    """Length on screen, with typical values in place of %s and %d."""
+    s = re.sub(r'(?<=on )%s', 'x' * 13, s)
+    s = re.sub(r'\$%d', 'x' * 7, s).replace('%%', '%')
+    s = re.sub(r'%6d', 'x' * 6, s)
+    return len(re.sub(r'%d', 'xx', re.sub(r'%s', 'x' * 11, s)))
+
+
+def rows(text, width):
+    """Break between words. The game itself cuts words at the edge of a box."""
+    out = []
+    for part in text.split('\\'):
+        cur = ''
+        for word in part.split(' '):
+            longer = cur + ' ' + word if cur else word
+            if cur and shown_length(longer) > width:
+                out.append(cur)
+                cur = word
+            else:
+                cur = longer
+        out.append(cur)
+    return out
+
+
+def table(name, sep='='):
+    return dict(l.split(sep, 1) for l in data_lines(name))
+
+
+def names():
+    n = table('names.txt')
+    n['阿土伯'] = 'Uncle Tu Bo'
+    n['沙拉公主'] = n['莎拉公主']
+    return n
+
+
+def messages(b):
+    """string.bin: interface, character chatter and story"""
+    ui, chatter, story, known = table('interface.txt'), table('chatter.txt'), table('story.txt'), names()
+    lines, section = read_text(b), ''
+    for i, l in enumerate(lines):
+        if l.startswith('['):
+            section = l
+            continue
+        if '=' not in l:
+            continue
+        key, old = l.split('=', 1)
+        if CHATTER.search(section) and '主持' not in section:
+            if key in chatter:
+                tag = re.search(r'\s*@\d+(\s*\$\d*)?\s*$', old)  # voice clip and face
+                lines[i] = key + '=' + '\\'.join(rows(chatter[key], 22)) + (tag.group(0) if tag else '')
+        elif key in story or key + 'N' in story:  # N: narration, in a much wider box
+            wide = key + 'N' in story
+            lines[i] = key + '=' + '\\'.join(rows(story[key + 'N' if wide else key], 88 if wide else 27))
+        elif HAN.search(l) and section != '[字体]':
+            tag = re.search(r'@\S+$', old)
+            tag = tag.group(0) if tag else ''
+            text = ui.get(key) or known[(old[:-len(tag)] if tag else old).strip()]
+            for first, last, width in WIDTHS:
+                if first <= int(key) <= last:
+                    if key in REFLOW:
+                        text = text.replace('\\', ' ')
+                    text = '\\'.join(rows(text, width))
+                    break
+            lines[i] = key + '=' + text + tag
+    return write_text(lines)
+
+
+REFLOW = ('5412', '5413', '314', '336')
+
+
+def headers(b):
+    """Tables where the section name is the name shown in the game."""
+    known = names()
+    return write_text([re.sub(r'^\[(.+)\](?=\s*$)', lambda m: '[' + known.get(m[1], m[1]) + ']', l)
+                       for l in read_text(b)])
+
+
+def quiz(b):
+    """The right answer is always answer A in the file, so that one gets the tick."""
+    questions = {p[0]: p[1:] for p in (l.split('|') for l in data_lines('quiz.txt'))}
+    fields = ['Question', 'AnswerA', 'AnswerB', 'AnswerC', 'AnswerD']
+    lines, cur = read_text(b), None
+    for i, l in enumerate(lines):
+        if l.startswith('['):
+            cur = l.strip()[1:-1]
+        key = l.split('=')[0]
+        if key in fields:
+            text = questions[cur][fields.index(key)]
+            if key == 'Question' and len(text) > 36:
+                r = rows(text, 36)
+                text = r[0].ljust(36) + r[1]
+            lines[i] = key + '=' + ('√' if key == 'AnswerA' else '') + text
+    return write_text(lines)
+
+
+def bubble(text):
+    """These files have no line break mark, so rows are padded to the 23 character bubble."""
+    r = rows(text, 22)
+    return ''.join(x.center(22) + ' ' for x in r[:-1]) + r[-1]
+
+
+def conversations():
+    out = {}
+    for l in data_lines('conversations.txt'):
+        if l.startswith('##'):
+            cur = out.setdefault(l[2:], [])
+        else:
+            cur.append(l.split('=', 1)[1])
+    return out
+
+
+def conversation(b, texts):
+    texts = iter(texts)
+    return write_text([l.split('=')[0] + '=' + bubble(next(texts)) if re.match(r'text\d+=', l) else l
+                       for l in read_text(headers(b))])
+
+
+def scenes(b):
+    texts, lines, section = table('scenes.txt'), read_text(b), ''
+    for i, l in enumerate(lines):
+        if l.startswith('['):
+            section = l.strip()[1:-1]
+        m = re.match(r'text(\d+)=', l)
+        if m:
+            lines[i] = m[0] + bubble(texts[section + '.' + m[1]])
+    return write_text(lines)
+
+
+def landmarks(b):
+    places = {p[0]: p[1:] for p in (l.split('|') for l in data_lines('landmarks.txt'))}
+    lines = read_text(b)
+    for i, l in enumerate(lines):
+        m = re.match(r'(\d+)=.*?(#\d+)?\s*$', l)  # the number after # is the picture
+        if m:
+            title, text = places[m[1]]
+            lines[i] = f"{m[1]}={' ' * ((42 - len(title)) // 2)}{title}\\" + '\\'.join(rows(text, 41)) + (m[2] or '')
+    return write_text(lines)
+
+
+def ui_edit(b, old, new, count):
+    t = unscramble(b, UI_KEY)
+    if t.count(old) != count:
+        raise ValueError('unexpected window layout file')
+    return scramble(t.replace(old, new), UI_KEY)
+
+
+def all_files(read):
+    """read(path) gives an original file; returns {path: translated bytes}"""
+    out = {'config/string.bin': messages(read('config/string.bin'))}
+    for f in ('card', 'street', 'stage', 'stock', 'npcinfo', 'roleinfo', 'building', 'terra', 'event', 'movie'):
+        out[f'config/{f}.bin'] = headers(read(f'config/{f}.bin'))
+    out['config/questions_normal.bin'] = quiz(read('config/questions_normal.bin'))
+    out['config/introduce.bin'] = landmarks(read('config/introduce.bin'))
+    out['config/speech/drama.bin'] = scenes(read('config/speech/drama.bin'))
+    for n, texts in conversations().items():
+        out[f'config/speech/sp_{n}.bin'] = conversation(read(f'config/speech/sp_{n}.bin'), texts)
+    # the day label shared its picture with Sunday, so it now uses the emptied "week" picture
+    out['config/UI/gmaindlg.ui'] = ui_edit(read('config/UI/gmaindlg.ui'), b'Pic=657\n', b'Pic=659\n', 3)
+    # both speech bubbles get the same width
+    out['config/UI/speech.ui'] = ui_edit(read('config/UI/speech.ui'), b'Width=196\n', b'Width=190\n', 1)
+    return out

@@ -1,0 +1,12 @@
+__pycache__/
+# never commit game files
+*.dat
+*.bin
+*.ui
+*.tga
+*.exe
+*.dll
+*.pyc
+*.zip
+*.iso
+english-patch-backup/

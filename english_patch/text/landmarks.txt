@@ -1,0 +1,67 @@
+1|Race Course (Money Wonder)|Horse racing is a big part of life in Hong Kong. The crowds love it. The season runs from September to June, with races twice a week.
+2|Victoria Peak|This 554 m peak is the top of Hong Kong Island and the best place to see Victoria Harbour. It is Hong Kong's number one tourist spot.
+3|Bank of China Tower (Land Wonder)|Designed in 1988 for the busy city center, this 315 m tower of glass and steel was built with the latest technology.
+4|Curry Fish Balls|A tasty snack of rich curry and fresh fish balls. More than street food, it is a symbol of daily life in Hong Kong.
+5|Chek Lap Kok Airport (Card Wonder)|Hong Kong's new airport was named one of the top ten buildings of the 20th century. No other project moved so much earth.
+6|Dim Sum Tea|Sit by the window on a quiet afternoon with dainty snacks and fragrant chrysanthemum tea. It's a lovely way to relax.
+7|Ocean Park|Hong Kong's first theme park and the largest ocean park in Southeast Asia. It has both sea life and thrilling rides.
+8|Roast Pigeon|Hong Kong people love good food and cook it well. Golden roast pigeon is a special favorite of many.
+9|Maokong|This is what Taipei people call the Muzha tea hills. After work they come here to sip fragrant tea and enjoy the city lights.
+10|Fuji Fishing Harbor|Below the Cape Fugui lighthouse, boats bring in fresh fish at set times each day. The seafood here is as fresh as it gets.
+11|Grand Hotel (Land Wonder)|It mixes the style of an old Chinese palace with modern building. Mostly red and gold, it is one of the world's top ten hotels.
+12|Children's Park|The favorite place of all Taipei children. Nearly everyone here has happy memories of its many play areas.
+13|Wulai Hot Springs|A famous hot spring in Taiwan. With waterfalls, misty peaks and a lake, it is a place for bathing, fun and sightseeing.
+14|Softstar (Money Wonder)|Founded in 1988, this team of top talent makes its own games, like Richman, Xuan-Yuan Sword and Sword & Fairy. Its dream is to be a Chinese Disney.
+15|Yangmingshan Calla Lilies|The calla lily is a beautiful flower. On Yangmingshan, white seas of them in the drifting mist are very romantic.
+16|Miramar Ferris Wheel (Card Wonder)|100 m high and 70 m wide, it is Asia's second largest rooftop wheel. Its 624 sets of neon lights glow at night.
+17|Arc de Triomphe|The largest of Europe's 100 or so triumphal arches. Napoleon had it built to honor his great victory at Austerlitz.
+18|The Louvre (Land Wonder)|Begun in the 13th century as a royal castle, it opened as a museum in 1793. It is a world-famous home of great art.
+19|Eiffel Tower|A symbol of Paris. For real romance, climb it at dusk and wait for the stars and the lights of the city.
+20|Notre-Dame de Paris|Begun in 1163 on an island in the Seine in central Paris, it is a classic Gothic church and a rare masterpiece.
+21|Winery|France makes many kinds of wine. There are thousands of wineries around Paris alone, sending fine wine all over the world.
+22|Kiyomizu Temple|A famous place to see autumn leaves in Kyoto. The wide "stage" of this hillside temple has the best view of all.
+23|Senso-ji Temple|The oldest temple in Tokyo, in the heart of Asakusa. It is dedicated to Kannon, and every visitor to Tokyo comes here.
+24|Tokyo Tower (Money Wonder)|This 333 m tower looks like the Eiffel Tower, but was built a bit taller so it could be called the tallest in the world.
+25|Mount Fuji (Land Wonder)|At 3776 m, it is Japan's highest mountain. Its snowy peak rises above the clouds, and the Japanese call it a holy mountain.
+26|Ramen|These noodles came from China. A scholar is said to have brought them to Japan over 300 years ago.
+27|Sushi|A half-formal meal in Japan that is not part of a set menu. Like pizza in Italy, it comes in many varieties.
+28|Kingdom Centre|A tower in Riyadh, the Saudi capital, built by a Saudi prince. A US travel magazine named it one of the new seven wonders.
+29|Great Mosque of Mecca|A famous holy mosque of Islam in the center of Mecca. Its walls, steps and floors are all of pure white marble.
+30|Burj Al Arab Hotel|This Dubai hotel stands 321 m tall on a man-made island. It is the tallest of its kind and a symbol of the city.
+31|Oil Well (Money Wonder)|Arabia is famous for its oil. The oil is close to the surface, and each well gives over 250,000 tons a year.
+32|Camel|Arab lands have vast deserts. The camel, the "ship of the desert", has been important in Arab life since ancient times.
+33|Jin Mao Tower (Money Wonder)|This skyscraper with a Chinese look stands in the Lujiazui business district. It is China's tallest building.
+34|Oriental Pearl Tower (Land Wonder)|This 468 m tower by the Huangpu River is the tallest in Asia and third in the world. It is a symbol of modern Shanghai.
+35|Science & Technology Museum|It stands beside Century Park. Its rising shape stands for the growth of science in Shanghai.
+36|City God Temple|Once a temple from the Three Kingdoms era, it became the City God Temple in the Ming dynasty. Its lively market is much loved.
+37|F1 Shanghai Circuit|This track is about 7 km long. It has fast straights for powerful engines and tricky corners for skilled drivers.
+38|Soup Dumplings|A classic Shanghai snack, sold everywhere from street stalls to fine hotels. The best are at the City God Temple.
+39|Hairy Crab|"Shanghai hairy crab, eight legs in the air," goes an old saying from a famous film. Shanghai people love these crabs.
+40|Maglev Train (Card Wonder)|It runs 30 km from Longyang Road station to Pudong Airport. The ride takes only 8 minutes.
+41|Pyramid Hotel (Land Wonder)|Shaped like a pyramid with a sphinx. Rooms are in Egyptian style, and guests cross a little Nile by boat to reach them.
+42|Aladdin Hotel|This hotel is over 30 years old. Its theme is the Arabian Nights, so everything is decorated in Arabian style.
+43|Caesars Palace|The leader of the Las Vegas theme hotels. Built in ancient Roman style, it is one of the city's best-known sights.
+44|New York Hotel (Money Wonder)|Manhattan's skyline, copied in Las Vegas, with the Statue of Liberty and Times Square. At 47 floors, it is the city's tallest hotel.
+45|Pirate Ship|A huge pirate ship outside the Treasure Island hotel. The pirate battle starts at 8 every night and repeats each hour.
+46|Volcano|A man-made sight outside the Mirage hotel. Each night, lights turn a waterfall of 450,000 liters into a fiery volcano.
+47|Chinese Theatre|Sid Grauman built this Chinese-style theater in 1927. The forecourt has the footprints of 173 stars.
+48|Hollywood Bowl|Begun in 1921 as a simple wooden stage with a canvas roof, it was rebuilt several times. It is a symbol of American culture.
+49|Beverly Hills (Money Wonder)|A famous, quiet area of luxury homes. Tour buses may not enter, so visitors can only look from across the street.
+50|Hollywood Wax Museum|See over 200 wax figures of famous film and music stars, posed as in their classic movie scenes.
+51|Universal Studios (Card Wonder)|A very special theme park run by the Universal film studio. All of its sights are based on Universal movies.
+52|Kodak Theatre|Once called the Hollywood theater. Kodak bought the naming rights for $100 million. It is the home of the Oscars.
+53|Plumeria|In sunny Hawaii, people string these flowers into garlands to wear at festivals. They are a symbol of Hawaiian holidays.
+54|Volcanoes National Park|In the southeast of the Big Island. Mauna Loa and Kilauea are its most famous volcanoes, with glowing orange lava.
+55|Waikiki Beach (Money Wonder)|This golden beach is the symbol of Hawaii. It runs one mile, from Kapiolani Park to the Ala Wai yacht harbor.
+56|USS Arizona Memorial|Built over the sunken USS Arizona to remember the attack on Pearl Harbor. It has a special place in American history.
+57|Hula Dancer|The hula was once a religious dance to honor the gods. Today it is a fun dance to the music of the ukulele.
+58|Sydney Opera House|Opened in 1973 on Sydney Harbour, it is world-famous for its white roofs, which look like seashells.
+59|Sydney Tower (Land Wonder)|Finished in 1981 on Market Street, near Hyde Park. This golden tower is 324.8 m high, the tallest building in Australia.
+60|Phillip Island|A famous home of little penguins, 135 km southeast of Melbourne. Only about 50 cm tall, they are the world's smallest.
+61|Boomerang|First used by Aboriginal Australians for hunting, it is famous for flying back to the thrower. Now it is a popular sport.
+62|Kangaroos and Koalas|These are the best-known animals of Australia. Both are gentle and very cute.
+63|Ferris Wheel (Card Wonder)|A must for every big playground in the world. It is fun for all ages, and children love it most.
+64|Pirate Ship|Simple and thrilling! The ship swings up to nearly 90 degrees, and everyone screams on the way down.
+65|Merry-Go-Round|A ride straight out of a fairy tale. Children love the turning horses, and so do young couples.
+66|Seesaw|A plain old seesaw. Today you mostly see them in kindergartens, but who doesn't have happy memories of one?
+67|Roller Coaster|Just the name makes people scream. The fastest in the world is Kingda Ka in New Jersey.
