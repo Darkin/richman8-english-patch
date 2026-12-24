@@ -83,6 +83,8 @@ This took more work than the translating.
 | Names under small portraits | About 9 characters |
 | Card descriptions | 22 characters a line, 4 lines |
 | Speech bubbles | 22 characters a line |
+| Character introductions | 22 characters a line, 7 lines |
+| Map descriptions | 31 characters a line, 7 lines |
 | Courtroom charges | 8 characters a line, 2 lines |
 
 ## Testing

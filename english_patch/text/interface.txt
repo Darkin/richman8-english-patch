@@ -641,10 +641,10 @@
 7033=No limit
 7041=Most property
 7042=Most assets
-7043=Biggest deposit
+7043=Top deposits
 7044=Most coupons
 7045=Most stocks
-7046=Last one standing
+7046=Last standing
 7051=Current map: %s
 7052=Match no. %d
 7053=Turns left: %d
