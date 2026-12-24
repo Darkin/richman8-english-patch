@@ -13,6 +13,8 @@ The voices, the movie clips and some decorative art are still Chinese.
 
 ## Install
 
+### With the installer (recommended)
+
 1. Install [Python](https://www.python.org/downloads/) and tick "Add python.exe to PATH".
 2. Download this project (green **Code** button, then **Download ZIP**) and unzip it.
 3. Close the game and double-click `install.bat`.
@@ -22,8 +24,28 @@ The first run downloads Pillow, a common picture library for Python.
 
 To go back to Chinese, double-click `uninstall.bat`.
 
-If the installer says a file is not the original, use Steam's
-**Properties > Installed Files > Verify integrity of game files** and try again.
+### Without Python: copy the files by hand
+
+If you already have the translated files (a `config` folder and a `texture` folder), you can copy them in yourself.
+They are not included in this project, because they are changed copies of the game's own files.
+The installer makes them, so you can run it on one PC and copy the result to another PC where you own the game.
+
+1. Close the game and open its folder. In Steam: right-click the game, then **Manage > Browse local files**.
+2. Keep the old versions in case you want them back:
+   - Make a copy of the `config` folder and name it `config-chinese`. Copy it, don't rename it,
+     because the game still needs the files in it that the patch doesn't change.
+   - In the `texture` folder, rename `tex0001.dat` to `tex0001-chinese.dat`.
+3. Copy the translated `config` and `texture` folders into the game folder, and choose to replace the files.
+   The big `tex0000.dat` stays as it is.
+
+To go back to Chinese, put the old versions back. `uninstall.bat` only works if you used the installer.
+
+### If something goes wrong
+
+Steam can repair the game: right-click it, then
+**Properties > Installed Files > Verify integrity of game files**. This downloads the original Chinese files
+again, so install the patch again afterwards. Do this too if the installer says a file is not the original,
+for example because you copied the files by hand before.
 
 ## How it works
 
