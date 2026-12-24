@@ -63,6 +63,14 @@ All the text is in `english_patch/text`. Edit a line, then run `install.bat` aga
 - Keep `%s` and `%d` in the same order. The game puts names and numbers there.
 - `\` starts a new line. Long lines are broken for you.
 
+## Adding another language
+
+Want to play in your own language? You are welcome to copy this project and replace the English text.
+[TRANSLATING.md](TRANSLATING.md) explains which letters the game can show, what to translate first, how much text
+fits on each screen, and how to test it.
+
+Please share only your own translation and code, and never game files, not even changed ones.
+
 ## Legal
 
 This is a free, unofficial fan project. It is not made or approved by Softstar or any other
