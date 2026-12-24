@@ -51,6 +51,11 @@ The installer makes them, so you can run it on one PC and copy the result to ano
 
 To go back to Chinese, put the old versions back. The installer can only undo its own changes.
 
+### Good to know
+
+Saved games remember company names, so an older save keeps the names it was started with.
+Start a new game to see the new ones.
+
 ### If something goes wrong
 
 Steam can repair the game: right-click it, then

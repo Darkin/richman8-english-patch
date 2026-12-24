@@ -19,12 +19,17 @@ WIDTHS = [
 ]
 
 
+def cells(s):
+    """Room a text takes on screen. The game draws ' and $ twice as wide as other characters."""
+    return len(s) + sum(s.count(c) for c in "'$√")
+
+
 def shown_length(s):
-    """Length on screen, with typical values in place of %s and %d."""
+    """Room a message takes, with typical values in place of %s and %d."""
     s = re.sub(r'(?<=on )%s', 'x' * 13, s)
-    s = re.sub(r'\$%d', 'x' * 7, s).replace('%%', '%')
+    s = re.sub(r'\$%d', 'x' * 8, s).replace('%%', '%')
     s = re.sub(r'%6d', 'x' * 6, s)
-    return len(re.sub(r'%d', 'xx', re.sub(r'%s', 'x' * 11, s)))
+    return cells(re.sub(r'%d', 'xx', re.sub(r'%s', 'x' * 11, s)))
 
 
 def rows(text, width):
@@ -54,6 +59,12 @@ def names():
     return n
 
 
+# names under the portraits, where 9 characters fit; the story and the menus keep the full names
+SHORT_NAMES = {'大老千': 'Cheater', '钱夫人': 'Mme Qian', '孙小美': 'Xiaomei', '金贝贝': 'Beibei',
+               '沙隆巴斯': 'Shalong', '莎拉公主': 'Sarah'}
+SHORT_NAME_LISTS = ((4007, 4022), (4210, 4225), (4408, 4423), (4812, 4827))
+
+
 def messages(b):
     """string.bin: interface, character chatter and story"""
     ui, chatter, story, known = table('interface.txt'), table('chatter.txt'), table('story.txt'), names()
@@ -75,6 +86,9 @@ def messages(b):
         elif HAN.search(l) and section != '[字体]':
             tag = re.search(r'@\S+$', old)
             tag = tag.group(0) if tag else ''
+            if old in SHORT_NAMES and any(a <= int(key) <= z for a, z in SHORT_NAME_LISTS):
+                lines[i] = key + '=' + SHORT_NAMES[old]
+                continue
             text = ui.get(key) or known[(old[:-len(tag)] if tag else old).strip()]
             for first, last, width in WIDTHS:
                 if first <= int(key) <= last:
@@ -120,9 +134,9 @@ def quiz(b):
         key = l.split('=')[0]
         if key in fields:
             text = questions[cur][fields.index(key)]
-            if key == 'Question' and len(text) > 36:
+            if key == 'Question' and cells(text) > 36:
                 r = rows(text, 36)
-                text = r[0].ljust(36) + r[1]
+                text = r[0] + ' ' * (36 - cells(r[0])) + r[1]
             lines[i] = key + '=' + ('√' if key == 'AnswerA' else '') + text
     return write_text(lines)
 
@@ -130,7 +144,11 @@ def quiz(b):
 def bubble(text):
     """These files have no line break mark, so rows are padded to the 23 character bubble."""
     r = rows(text, 22)
-    return ''.join(x.center(22) + ' ' for x in r[:-1]) + r[-1]
+    out = ''
+    for x in r[:-1]:
+        space = 22 - cells(x)
+        out += ' ' * (space // 2) + x + ' ' * (space - space // 2 + 1)
+    return out + r[-1]
 
 
 def conversations():
@@ -190,8 +208,9 @@ def ui_edit(b, old, new, count):
 def all_files(read):
     """read(path) gives an original file; returns {path: translated bytes}"""
     out = {'config/string.bin': messages(read('config/string.bin'))}
-    for f in ('street', 'stage', 'npcinfo', 'roleinfo', 'building', 'terra', 'event', 'movie'):
+    for f in ('street', 'stage', 'npcinfo', 'building', 'terra', 'event', 'movie'):
         out[f'config/{f}.bin'] = headers(read(f'config/{f}.bin'))
+    out['config/roleinfo.bin'] = headers(read('config/roleinfo.bin'), SHORT_NAMES)
     out['config/card.bin'] = headers(read('config/card.bin'), card_names())
     out['config/stock.bin'] = headers(read('config/stock.bin'), STOCK_NAMES)
     out['config/questions_normal.bin'] = quiz(read('config/questions_normal.bin'))

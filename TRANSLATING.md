@@ -64,7 +64,7 @@ Save the files as UTF-8, and keep these as they are:
 Some words are in the code instead:
 
 - **Buttons and labels:** `english_patch/pictures.py`, mostly in `draw_menus`. Story Mode and the weekdays are further down.
-- **Short names for tight spaces:** `STOCK_NAMES`, `CARD_NAMES` and `card_names` in `english_patch/translate.py`.
+- **Short names for tight spaces:** `SHORT_NAMES`, `STOCK_NAMES`, `CARD_NAMES` and `card_names` in `english_patch/translate.py`.
 
 ## Making it fit
 
@@ -73,7 +73,8 @@ This took more work than the translating.
 - **The game cuts words in half** at the edge of a box, so the code breaks the lines first. `WIDTHS` in `translate.py`
   lists how many characters fit in each box.
 - **An English letter is about 8 pixels wide** in 16 point text and 7 pixels in 14 point text.
-- **If your letters are twice as wide,** the code needs to count them as two. It counts every letter as one now.
+- **If your letters are twice as wide,** the code needs to count them as two. See `cells` in `translate.py`, which already
+  does this for `'` and `$`.
 - **These spots are the tightest:**
 
 | Where | Room |

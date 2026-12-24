@@ -263,7 +263,7 @@
 3834=At last, the final: Magic City! Your next opponent is the noblest in all of Europe, no, the whole world: Princess Sarah! The final starts now!
 3835=At last, Magic City! Congratulations to our Princess Sarah for reaching the final! The battle starts now!
 3901=Welcome to the Magic House!
-3902=Who do you want to cast a spell on?
+3902=Who will you cast a spell on?
 3903=Abra... kadabra... (spell)
 3904=My magic is powerful. Come again!
 3905=%s gets $5000 cash
@@ -352,9 +352,9 @@
 4508=%s gets 30 coupons
 4509=%s gets 50 coupons
 4510=%s gets a card
-4511=One of your buildings gains a floor
+4511=One building gains a floor
 4512=Everyone else loses a card
-4513=Collect $1000 from everyone else
+4513=$1000 from everyone else
 4514=You get a plot of land
 4516=%s loses $500
 4517=%s loses $1000
@@ -362,7 +362,7 @@
 4519=%s loses 30 coupons
 4520=%s loses 50 coupons
 4521=%s loses a card
-4522=One of your buildings is torn down
+4522=One building is torn down
 4523=You lose half your cards
 4524=Give everyone else $1000
 4525=You lose a plot of land
@@ -465,8 +465,8 @@
 5602=Lose $5000 cash
 5603=Extra deposit: 10%
 5604=Lose deposits: 10%
-5605=Target's stocks hit daily high for 3 days
-5606=Target's stocks hit daily low for 3 days
+5605=Stocks rise for 3 days
+5606=Stocks drop for 3 days
 5607=Add a floor
 5608=Tear down a floor
 5611=Gain 50 coupons
