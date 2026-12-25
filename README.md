@@ -63,6 +63,24 @@ Steam can repair the game: right-click it, then
 again, so install the patch again afterwards. Do this too if the installer says a file is not the original,
 for example because you copied the files by hand before.
 
+## Why I made this
+
+Back around 2009, I spent a lot of time at a friend's house. They were from Mainland China, and I would often find myself waiting there before we'd head out. They had an older computer that was still kicking around, but there wasn't much on it that interested me. There was, however, one game: **Richman 8**.
+
+They described it as a sort of Mario Party-style game and let me give it a try while I waited. The entire game was in Chinese (a language I unfortunately don't understand), but I somehow managed to figure out the basics and even unlock a few things along the way.
+
+Eventually, I stopped going over there, but the game stuck with me. It became one of those games I always remembered, something I wanted to revisit someday. More than anything, I wanted to know what I had actually been doing all those years ago.
+
+Years later, I stumbled across Richman 8 on Steam. I bought it knowing full well it was still in Chinese, secretly hoping there might be an English version or at least an English patch floating around somewhere.
+
+There wasn't.
+
+Then along came LLMs, and I decided to see what I could do with them. After a bit of work, I managed to put together a pretty good English version of the game.
+
+So, just in case, I'm releasing it out into the world. There's a small chance someone else out there has a similar memory of this game, or might simply discover it for the first time and have some fun with it.
+
+**Enjoy!**
+
 ## How it works
 
 The installer reads your own game files, writes the English text into them and redraws
