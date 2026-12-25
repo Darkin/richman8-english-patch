@@ -16,12 +16,14 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install -r requirements.txt pyinstaller==6.22.3
+      - run: python collect_licenses.py licenses.txt
       - name: Build
         run: >
           pyinstaller --onefile --windowed --name Richman8-English
           --add-data "english_patch/text;english_patch/text"
           --add-data "english_patch/font;english_patch/font"
           --add-data "english_patch/originals.sha256;english_patch"
+          --add-data "licenses.txt;."
           installer.py
       - name: Check that it starts and has everything inside
         shell: pwsh
@@ -33,7 +35,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: Richman8-English
-          path: dist/Richman8-English.exe
+          path: |
+            dist/Richman8-English.exe
+            licenses.txt
       - name: Put it on the Releases page
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
@@ -41,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/Richman8-English.exe --clobber
+            gh release upload "$GITHUB_REF_NAME" dist/Richman8-English.exe licenses.txt --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/Richman8-English.exe --title "English patch $GITHUB_REF_NAME" --notes "Download Richman8-English.exe and run it. You need your own copy of the game."
+            gh release create "$GITHUB_REF_NAME" dist/Richman8-English.exe licenses.txt --title "English patch $GITHUB_REF_NAME" --notes "Download Richman8-English.exe and run it. You need your own copy of the game."
           fi

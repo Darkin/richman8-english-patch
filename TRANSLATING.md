@@ -11,7 +11,9 @@ between countries.
 - **Share only your own work:** your translation, your code, and fonts whose license allows it.
 - **Never share game files,** including changed ones. That means nothing ending in `.dat`, `.bin`, `.ui` or `.tga`,
   no game program, and no disc image. `.gitignore` already blocks these.
-- **Don't include the original text** next to your translation. Use the line numbers instead.
+- **Don't include the original dialogue, story or messages** next to your translation. Use the line numbers instead.
+  The one exception here is `names.txt` and the short name lists in `translate.py`. They hold the original names of
+  characters, streets and companies, because the patch needs them to find each name.
 - **Write your own translation.** Don't copy one from another release or another fan project without permission.
 - **Everyone uses their own bought copy.** Don't link to downloads of the game, and don't touch the game program
   or anything that checks for a bought copy.

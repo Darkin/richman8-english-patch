@@ -11,6 +11,16 @@ import patch
 TITLE = 'Richman 8 English patch'
 
 
+def licenses():
+    """licenses.txt is made by collect_licenses.py and packed into the program."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name in ('licenses.txt', 'LICENSE'):
+        if os.path.isfile(os.path.join(here, name)):
+            with open(os.path.join(here, name), encoding='utf-8') as f:
+                return f.read()
+    return 'See the project page.'
+
+
 class Output:
     """Receives everything the patch prints, from the working thread."""
 
@@ -49,6 +59,7 @@ class Window(tk.Tk):
         self.install.pack(side='left')
         self.restore = ttk.Button(row, text='Back to Chinese', command=lambda: self.start(patch.uninstall))
         self.restore.pack(side='left', padx=8)
+        ttk.Button(row, text='Licenses', command=self.show_licenses).pack(side='left')
         self.progress = ttk.Progressbar(box, mode='indeterminate')
         self.progress.grid(row=3, column=0, columnspan=2, sticky='ew', pady=6)
         self.log = scrolledtext.ScrolledText(box, height=12, wrap='word', state='disabled')
@@ -62,6 +73,14 @@ class Window(tk.Tk):
             print('Could not find the game by itself. Press "Browse..." and choose the Richman 8 folder.\n'
                   'In Steam: right-click the game > Manage > Browse local files.')
         self.show_messages()
+
+    def show_licenses(self):
+        w = tk.Toplevel(self)
+        w.title('Licenses')
+        text = scrolledtext.ScrolledText(w, width=90, height=30, wrap='word')
+        text.pack(fill='both', expand=True)
+        text.insert('end', licenses())
+        text.configure(state='disabled')
 
     def choose(self):
         d = filedialog.askdirectory(title='Choose the Richman 8 folder', initialdir=self.folder.get() or None)
@@ -115,7 +134,9 @@ def check(report):
     assert len(translate.conversations()) == 16
     assert len(patch.originals()) == 36
     assert pictures.date_cell('Mon').getbbox()
+    assert 'Pillow' in licenses() and 'Python' in licenses() and 'PyInstaller' in licenses()
     w = Window()
+    w.show_licenses()
     w.update()
     w.destroy()
     with open(report, 'w') as f:

@@ -101,5 +101,5 @@ and gives no rights in the game or its story and text. The font is Baloo 2, unde
 
 - Notes on the game's file formats: [rm8-port](https://github.com/Sunbrella114514/rm8-port). No code from it is used here.
 - The Windows installer also contains [Python](https://www.python.org/) and [Pillow](https://python-pillow.github.io/),
-  packed with [PyInstaller](https://pyinstaller.org/).
+  packed with [PyInstaller](https://pyinstaller.org/). Press **Licenses** in the installer to read their licenses.
 - The translation and the code were written with the help of AI (Claude) and tested by a player.

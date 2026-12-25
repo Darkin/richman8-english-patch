@@ -13,3 +13,4 @@ english-patch-backup/
 build/
 dist/
 *.spec
+licenses.txt
