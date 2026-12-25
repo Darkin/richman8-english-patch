@@ -20,8 +20,8 @@ WIDTHS = [
 
 
 def cells(s):
-    """Room a text takes on screen. The game draws ' and $ twice as wide as other characters."""
-    return len(s) + sum(s.count(c) for c in "'$√")
+    """Room a text takes on screen. The game draws some symbols twice as wide as letters."""
+    return len(s) + sum(s.count(c) for c in "'`$#&*;√")
 
 
 def shown_length(s):

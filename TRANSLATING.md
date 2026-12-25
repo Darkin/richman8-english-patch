@@ -74,7 +74,9 @@ This took more work than the translating.
   lists how many characters fit in each box.
 - **An English letter is about 8 pixels wide** in 16 point text and 7 pixels in 14 point text.
 - **If your letters are twice as wide,** the code needs to count them as two. See `cells` in `translate.py`, which already
-  does this for `'` and `$`.
+  does this for the symbols below.
+- **These symbols are drawn with a gap after them:** `'` `` ` `` `$` `#` `&` `*` `;`. No other apostrophe avoids it, so we wrote
+  words like "don't" out in full in the menus and messages.
 - **These spots are the tightest:**
 
 | Where | Room |

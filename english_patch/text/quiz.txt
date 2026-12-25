@@ -13,7 +13,7 @@
 12|Which character is NOT new in Richman 8?|Wu Meila|Wednesday|Lena|Cool Wa
 13|How are young and old A Tu Bo related?|Grandson and grandpa|Father and son|Brothers|Same person
 14|Who gets lost most easily in Richman 8?|Wu Mi|Big Cheater|Madame Qian|Sun Xiaomei
-15|Which card can't you buy at the Card Shop?|Bodyguard Card|Angel Card|Monster Card|Missile Card
+15|Which card is not sold at the Card Shop?|Bodyguard Card|Angel Card|Monster Card|Missile Card
 16|Which card lets a character fly?|Bamboo Copter|Bubble Card|Angel Card|Bully Card
 17|Who summoned the monster in Richman 8?|Nin Taro|James|Kimchi|Igloo
 18|Whose catchphrase is "Come on! Let's surf!"?|Lena|Kimchi|Cool Wa|Madame Qian
@@ -52,7 +52,7 @@
 51|Who is the Sword Saint in Sword & Fairy?|Head of the Mount Shu sect|Gang boss|Beggar leader|Forum admin
 52|What is Wu Meila's first stage?|Hollywood|Hawaii|Singapore|Shanghai
 53|What movie does Wu Meila want to direct?|Monster vs. Bad Guys|Bio Crash|Runaway Kid|Richman 9
-54|Who can't be sealed by the Banish Card?|Angel|God of Misfortune|God of Poverty|God of Fortune
+54|Who cannot be sealed by the Banish Card?|Angel|God of Misfortune|God of Poverty|God of Fortune
 55|What is the Mount Shu sect's basic sword skill?|Flying Sword|Soaring Sword|Heaven Sword|Ice Sword Dance
 56|How many floors does the Demon Tower have?|10|19|5|1
 57|Which weapon is NOT in Sword & Fairy?|Cold Moon Blade|Wooden Sword|Seven Star Sword|Yue Maiden Sword
@@ -113,7 +113,7 @@
 112|What can a level 5 Research Lab develop?|Nuke|Build Card|Scooter Card|Missile Card
 113|How many cards can a lab develop at once?|1|2|3|4
 114|What happens when you land on the park?|You rest|You sleep|You go to hospital|You go to jail
-115|Who is Cai Yi really in Richman 8?|She's not in Richman 8|Spider spirit|Bone demon|Butterfly spirit
+115|Who is Cai Yi really in Richman 8?|She is not in Richman 8|Spider spirit|Bone demon|Butterfly spirit
 116|Whose special skill is the Sword Finger?|Lin Yueru|Li Xiaoyao|Cool Wa|Li Yiru
 117|What is the most steps you can move by car?|18|12|6|24
 118|What is the fewest steps you can move by car?|1|2|3|6
@@ -122,7 +122,7 @@
 121|Whose skill is Dream Snake?|Zhao Linger|Lin Yueru|Sun Xiaomei|Wu Meila
 122|Which is NOT a thrown weapon in Sword & Fairy?|Dragon Cloud Hand|Blood Jade|Iron Caltrop|Star Lock
 123|Which orb do you get from the Red Ghost King?|Earth Orb|Water Orb|Fire Orb|Wind Orb
-124|Who can't be sealed by the Banish Card?|Wu Meila|God of Poverty|God of Wealth|God of Fortune
+124|Who cannot be sealed by the Banish Card?|Wu Meila|God of Poverty|God of Wealth|God of Fortune
 125|Who found love through a martial arts contest?|Lin Yueru|Madame Qian|Zhao Linger|Nangong Huang
 126|What does stepping on a lucky clover give?|Two cards|$100000 cash|One card|$100000 deposit
 127|What does stepping on a treasure chest do?|Gives 250 coupons|Costs $100000 cash|Gives $100000 cash|Costs 250 coupons
@@ -141,7 +141,7 @@
 140|Which class is NOT in New Angel Empire?|Holy Dragon General|Engineer|Magic Knight|Crossbowman
 141|What is the enemy general Tas's title?|Blood-Red Spear|Dragon Shield|King of Pupu|Charming Reaper
 142|Who rules Farelli in New Angel Empire?|Maggie|Tirelli|Rofdaidi|Ladona
-143|Who can't use Dragon Cloud Hand?|Kimchi|Li Xiaoyao|Li Sansi|Nangong Huang
+143|Who cannot use Dragon Cloud Hand?|Kimchi|Li Xiaoyao|Li Sansi|Nangong Huang
 144|Which move is NOT Lin Yueru's?|Sword God|Sword Finger|Seven Sword Aura|One Yang Finger
 145|What is Lin Yueru's best weapon?|Long whip|Iron staff|Twin blades|Spear
 146|What does the Cheater Card do?|Takes a rival's cards for 50 coupons|Steals a rival's coupons|Gives money|Gives stocks

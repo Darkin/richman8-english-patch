@@ -3,7 +3,7 @@
 3|Bank of China Tower (Land Wonder)|Designed in 1988 for the busy city center, this 315 m tower of glass and steel was built with the latest technology.
 4|Curry Fish Balls|A tasty snack of rich curry and fresh fish balls. More than street food, it is a symbol of daily life in Hong Kong.
 5|Chek Lap Kok Airport (Card Wonder)|Hong Kong's new airport was named one of the top ten buildings of the 20th century. No other project moved so much earth.
-6|Dim Sum Tea|Sit by the window on a quiet afternoon with dainty snacks and fragrant chrysanthemum tea. It's a lovely way to relax.
+6|Dim Sum Tea|Sit by the window on a quiet afternoon with dainty snacks and fragrant chrysanthemum tea. It is a lovely way to relax.
 7|Ocean Park|Hong Kong's first theme park and the largest ocean park in Southeast Asia. It has both sea life and thrilling rides.
 8|Roast Pigeon|Hong Kong people love good food and cook it well. Golden roast pigeon is a special favorite of many.
 9|Maokong|This is what Taipei people call the Muzha tea hills. After work they come here to sip fragrant tea and enjoy the city lights.
@@ -63,5 +63,5 @@
 63|Ferris Wheel (Card Wonder)|A must for every big playground in the world. It is fun for all ages, and children love it most.
 64|Pirate Ship|Simple and thrilling! The ship swings up to nearly 90 degrees, and everyone screams on the way down.
 65|Merry-Go-Round|A ride straight out of a fairy tale. Children love the turning horses, and so do young couples.
-66|Seesaw|A plain old seesaw. Today you mostly see them in kindergartens, but who doesn't have happy memories of one?
+66|Seesaw|A plain old seesaw. Today you mostly see them in kindergartens, but who does not have happy memories of one?
 67|Roller Coaster|Just the name makes people scream. The fastest in the world is Kingda Ka in New Jersey.
